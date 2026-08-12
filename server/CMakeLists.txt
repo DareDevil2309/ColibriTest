@@ -12,13 +12,19 @@ set(SOURCES
   src/main.cpp
 )
 
-
 set(HEADERS
   src/include/ClientConnectionListener.h
   src/include/ClientRegistry.h
   src/include/Server.h
   src/include/MainWindow.h
 )
+
+if(MSVC)
+  add_compile_definitions(_SILENCE_STDEXT_ARR_ITERS_DEPRECATION_WARNING)
+  add_compile_options(
+  "/FI${CMAKE_SOURCE_DIR}/cmake/msvc_qt652_compat.h"
+)
+endif()
 
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTOUIC ON)
@@ -28,8 +34,17 @@ add_executable(colibri-server ${SOURCES} ${HEADERS})
 target_include_directories(colibri-server PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/include)
 
 target_link_libraries(colibri-server PRIVATE
-  # colibri-shared
   Qt6::Core
   Qt6::Gui
   Qt6::Widgets
   Qt6::Network)
+
+if (WIN32)
+  find_program(WINDEPLOYQT_EXECUTABLE windeployqt6 HINTS "${Qt6_DIR}/../../../bin")
+  add_custom_command(TARGET colibri-server POST_BUILD
+    COMMAND "${WINDEPLOYQT_EXECUTABLE}"
+      $<$<CONFIG:Debug>:--debug>
+      $<$<CONFIG:Release>:--release>
+      "$<TARGET_FILE:colibri-server>"
+  COMMENT "Running windeployqt for colibri-server")
+endif()

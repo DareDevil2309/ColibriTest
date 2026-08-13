@@ -1,0 +1,45 @@
+#include "Client.h"
+#include <QTcpSocket>
+
+Client::Client(quint64 id, QTcpSocket* const socket, QObject* parent) :
+    QObject(parent),
+    id_(id),
+    socket_(socket) {
+
+    connect(socket_, &QTcpSocket::disconnected, this, &Client::Disconnect);
+
+    if (socket_->state() == QAbstractSocket::ConnectedState)
+        ChangeStatus(ClientStatus::Connected);
+    else
+        connect(socket_, &QTcpSocket::connected, this, &Client::OnConnected);
+}
+
+Client::~Client() {
+}
+
+void Client::OnConnected() {
+    ChangeStatus(ClientStatus::Connected);
+}
+
+void Client::Disconnect() {
+    emit disconnected(id_);
+    socket_->disconnectFromHost();
+    socket_->deleteLater();
+    ChangeStatus(ClientStatus::Disconnected);
+}
+
+void Client::ChangeStatus(ClientStatus newStatus) {
+    if (status_ != newStatus) {
+        status_ = newStatus;
+        emit statusChanged(status_);
+    }
+}
+
+QString Client::GetAddress() const {
+    if (socket_)
+        return QStringLiteral("%1:%2")
+            .arg(socket_->peerAddress().toString())
+            .arg(socket_->peerPort());
+
+    return QString();
+}

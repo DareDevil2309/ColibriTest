@@ -5,18 +5,24 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 set(SOURCES
-  src/ClientConnectionListener.cpp
+  src/ConnectionListener.cpp
   src/ClientRegistry.cpp
   src/Server.cpp
   src/MainWindow.cpp
   src/main.cpp
+  src/Client.cpp
+)
+
+set (UI
+  src/include/mainwindow.ui
 )
 
 set(HEADERS
-  src/include/ClientConnectionListener.h
+  src/include/ConnectionListener.h
   src/include/ClientRegistry.h
   src/include/Server.h
   src/include/MainWindow.h
+  src/include/Client.h
 )
 
 if(MSVC)
@@ -30,8 +36,11 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTORCC ON)
 
-add_executable(colibri-server ${SOURCES} ${HEADERS})
+add_executable(colibri-server ${SOURCES} ${HEADERS} ${UI})
 target_include_directories(colibri-server PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/include)
+
+set_property(TARGET colibri-server PROPERTY
+  AUTOUIC_SEARCH_PATHS "${CMAKE_CURRENT_SOURCE_DIR}/src/include")
 
 target_link_libraries(colibri-server PRIVATE
   Qt6::Core

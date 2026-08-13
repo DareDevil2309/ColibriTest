@@ -1,26 +1,28 @@
 #include <QTcpServer>
 #include <QTcpSocket>
+#include "Client.h"
 #include "ClientRegistry.h"
-#include "ClientConnectionListener.h"
+#include "ConnectionListener.h"
 
-ClientRegistry::ClientRegistry(ClientConnectionListener* listener, QObject *parent)
+ClientRegistry::ClientRegistry(ConnectionListener* listener, QObject *parent)
 :
 QObject(parent)
 {
-    connect(listener, &ClientConnectionListener::clientConnected, this, &ClientRegistry::OnClientConnected);
-    connect(listener, &ClientConnectionListener::clientDisconnected, this, &ClientRegistry::OnClientDisconnected);
+    connect(listener, &ConnectionListener::socketConnected, this, &ClientRegistry::AddClient);
 }
 
-void ClientRegistry::OnClientConnected(QTcpSocket* socket) {
-    clients_[++next_client_id_] = socket;
+void ClientRegistry::AddClient(QTcpSocket* socket) {
+    quint64 id = ++next_client_id_;
+    Client* client = new Client(id, socket, this);
+    connect(client, &Client::disconnected, this, &ClientRegistry::OnClientDisconnected);
+    clients_[id] = client;
+    emit clientAdded(client);
 }
 
-void ClientRegistry::OnClientDisconnected(QTcpSocket* socket)
+void ClientRegistry::OnClientDisconnected(quint64 id)
 {
-    const quint64 id = clients_.key(socket);
-
     if (id != 0) {
         clients_.remove(id);
-        socket->deleteLater();
+        emit clientRemoved(id);
     }
 }

@@ -1,5 +1,6 @@
 #include "Client.h"
 #include <QTcpSocket>
+#include "Protocol.h"
 
 Client::Client(quint64 id, QTcpSocket* const socket, QObject* parent) :
     QObject(parent),
@@ -12,6 +13,9 @@ Client::Client(quint64 id, QTcpSocket* const socket, QObject* parent) :
         ChangeStatus(ClientStatus::Connected);
     else
         connect(socket_, &QTcpSocket::connected, this, &Client::OnConnected);
+        
+    socket_->write(protocol::MakeConnectionAck(id_));
+    socket_->flush();
 }
 
 Client::~Client() {

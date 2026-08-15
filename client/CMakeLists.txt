@@ -26,7 +26,8 @@ set(CMAKE_AUTORCC ON)
 add_executable(colibri-client ${SOURCES} ${HEADERS})
 target_include_directories(colibri-client PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/include)
 
-target_link_libraries(colibri-client PRIVATE 
+target_link_libraries(colibri-client PRIVATE
+  colibri-shared
   Qt6::Core
   Qt6::Network)
 

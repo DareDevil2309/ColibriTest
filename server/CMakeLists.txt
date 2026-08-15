@@ -47,6 +47,7 @@ set_property(TARGET colibri-server PROPERTY
   AUTOUIC_SEARCH_PATHS "${CMAKE_CURRENT_SOURCE_DIR}/src/include")
 
 target_link_libraries(colibri-server PRIVATE
+  colibri-shared
   Qt6::Core
   Qt6::Gui
   Qt6::Widgets

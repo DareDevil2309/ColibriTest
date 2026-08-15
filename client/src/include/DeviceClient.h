@@ -17,6 +17,7 @@ public slots:
   void start();
   void tryConnect();
   void onConnected();
+  void onReadyRead();
   void onDisconnected();
   void onError();
 

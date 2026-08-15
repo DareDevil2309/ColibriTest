@@ -2,12 +2,14 @@
 #include <QTcpSocket>
 #include <QStringLiteral>
 #include <QTimer>
+#include "Protocol.h"
 
 DeviceClient::DeviceClient(QObject *parent) {
   socket_ = new QTcpSocket(this);
   reconnectTimer_ = new QTimer(this);
   connect(socket_, &QTcpSocket::connected, this, &DeviceClient::onConnected);
   connect(socket_, &QAbstractSocket::errorOccurred, this, [this](const QAbstractSocket::SocketError& error) {onError();});
+  connect(socket_, &QTcpSocket::readyRead, this, &DeviceClient::onReadyRead);
   connect(socket_, &QTcpSocket::disconnected, this, &DeviceClient::onDisconnected);
   connect(reconnectTimer_, &QTimer::timeout, this, [this]() {ChangeState(DeviceState::Connecting);});
 }
@@ -41,21 +43,49 @@ void DeviceClient::onConnected() {
     reconnectTimer_->stop();
 }
 
+void DeviceClient::onReadyRead() {
+  while (socket_->canReadLine()) {
+    const QByteArray line = socket_->readLine().trimmed();
+
+    if (line.isEmpty())
+      continue;
+
+    QJsonObject obj;
+    QString err;
+
+    if (!protocol::ParseLine(line,  &obj, &err)) {
+      qWarning().noquote() << err;
+      continue;
+    }
+
+    const QString type = protocol::TypeOf(obj);
+
+    if (type == protocol::kTypeConnectionAck) {
+      ChangeState(DeviceState::Idle);
+      qInfo().noquote() << "Ack:" << obj;
+    }
+    else if (type == protocol::kTypeStart) {
+
+    }
+    else if (type == protocol::kTypeStop) {
+
+    }
+  }
+}
+
 void DeviceClient::onDisconnected() {
   qInfo().noquote() << QStringLiteral("Disconnected from server");
     ChangeState(DeviceState::Retry);
 }
 
-void DeviceClient::onError()
-{
+void DeviceClient::onError() {
     if (socket_->state() == QAbstractSocket::UnconnectedState) {
         qWarning().noquote() << QStringLiteral("Socket error: %1").arg(socket_->errorString());
         ChangeState(DeviceState::Retry);
     }
 }
 
-void DeviceClient::ScheduleReconnect()
-{
+void DeviceClient::ScheduleReconnect() {
     if (reconnectTimer_->isActive())
         return;
 
@@ -63,8 +93,7 @@ void DeviceClient::ScheduleReconnect()
     reconnectTimer_->start(5000);
 }
 
-void DeviceClient::ChangeState(const DeviceState state)
-{
+void DeviceClient::ChangeState(const DeviceState state) {
   if (IsStateAllowed(state_, state)) {
     state_ = state;
 
@@ -82,8 +111,7 @@ void DeviceClient::ChangeState(const DeviceState state)
   }
 }
 
-bool DeviceClient::IsStateAllowed(const DeviceState from, const DeviceState to)
-{
+bool DeviceClient::IsStateAllowed(const DeviceState from, const DeviceState to) {
   switch (from) {
     case DeviceState::None:
       return to == DeviceState::Connecting;
@@ -118,8 +146,7 @@ bool DeviceClient::IsStateAllowed(const DeviceState from, const DeviceState to)
   return false;
 }
 
-QString DeviceClient::DeviceStateToString(const DeviceState state)
-{
+QString DeviceClient::DeviceStateToString(const DeviceState state) {
   switch (state) {
     case DeviceState::None:
       return QStringLiteral("None");

@@ -1,4 +1,5 @@
 /.vscode
 /build
 /.qtcreator
+/docs
 compile_commands.json

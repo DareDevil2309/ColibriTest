@@ -4,7 +4,7 @@
 
 class QTcpSocket;
 
-enum ClientStatus {
+enum class ClientStatus {
     Disconnected,
     Connected,
 };

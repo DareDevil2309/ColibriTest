@@ -4,6 +4,7 @@
 class QTcpSocket;
 class QTimer;
 
+enum class DeviceState {None, Connecting, WaitAck, Idle, Running, Retry, Disconnected};
 
 class DeviceClient : public QObject {
   Q_OBJECT
@@ -26,5 +27,9 @@ private:
   QTimer* reconnectTimer_ = nullptr;
 
 private:
-  void scheduleReconnect();
+  void ScheduleReconnect();
+  void ChangeState(const DeviceState state);
+  bool IsStateAllowed(const DeviceState from, const DeviceState to);
+  QString DeviceStateToString(const DeviceState state);
+  DeviceState state_ = DeviceState::None;
 };

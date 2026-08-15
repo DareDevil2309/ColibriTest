@@ -11,6 +11,8 @@ set(SOURCES
   src/MainWindow.cpp
   src/main.cpp
   src/Client.cpp
+  src/ClientListener.cpp
+  src/ServerUiModel.cpp
 )
 
 set (UI
@@ -23,6 +25,8 @@ set(HEADERS
   src/include/Server.h
   src/include/MainWindow.h
   src/include/Client.h
+  src/include/ClientListener.h
+  src/include/ServerUiModel.h
 )
 
 if(MSVC)

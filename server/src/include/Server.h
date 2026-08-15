@@ -6,6 +6,8 @@
 class QTcpServer;
 class ConnectionListener;
 class ClientRegistry;
+class ClientListener;
+class ServerUiModel;
 
 class Server : public QObject {
   Q_OBJECT
@@ -15,26 +17,14 @@ public:
   Server(const Server&) = delete;
   Server& operator=(const Server&) = delete;
   Server& operator=(Server&&) = delete;
-	~Server() = default;
+	~Server();
 
-  void Start();
-  void Stop();
-
-signals:
-  void clientConnected(quint64 id, const QString& address, const QString& status);
-  void clientDisconnected(quint64 id);
-  void clientStatusChanged(quint64 id, const QString& status);
+  ServerUiModel* const GetUiModel() const { return uiModel_; }
 
 private:
   QTcpServer* server_;
-  ConnectionListener* listener_;
+  ConnectionListener* connectionListener_;
+  ClientListener* clientListener_;
   ClientRegistry* clientRegistry_;
-
-private slots:
-  void OnClientAdded(Client* const client);
-  void OnClientRemoved(quint64 id);
-  void OnClientStatusChanged(quint64 id, const ClientStatus status);
-
-private:
-  QString ClientStatusToString(const ClientStatus status) const;
+  ServerUiModel* uiModel_;
 };

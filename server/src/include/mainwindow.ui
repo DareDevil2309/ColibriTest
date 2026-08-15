@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>800</width>
-    <height>600</height>
+    <width>1024</width>
+    <height>768</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -18,10 +18,16 @@
     <property name="geometry">
      <rect>
       <x>20</x>
-      <y>20</y>
-      <width>371</width>
+      <y>60</y>
+      <width>321</width>
       <height>331</height>
      </rect>
+    </property>
+    <property name="sizePolicy">
+     <sizepolicy hsizetype="Minimum" vsizetype="Expanding">
+      <horstretch>0</horstretch>
+      <verstretch>0</verstretch>
+     </sizepolicy>
     </property>
     <property name="rowCount">
      <number>0</number>
@@ -31,7 +37,7 @@
     </property>
     <column>
      <property name="text">
-      <string>Новый столбец</string>
+      <string>Id</string>
      </property>
     </column>
     <column>
@@ -45,13 +51,26 @@
      </property>
     </column>
    </widget>
+   <widget class="QPushButton" name="toggleClientsRunningButton">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>10</y>
+      <width>75</width>
+      <height>24</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Start</string>
+    </property>
+   </widget>
   </widget>
   <widget class="QMenuBar" name="menubar">
    <property name="geometry">
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>800</width>
+     <width>1024</width>
      <height>22</height>
     </rect>
    </property>

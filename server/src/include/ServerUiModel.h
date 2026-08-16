@@ -3,8 +3,8 @@
 
 class ClientRegistry;
 class ClientListener;
-class Server;
 enum class ClientStatus;
+enum class ListenerStatus;
 
 class ServerUiModel : public QObject {
   Q_OBJECT
@@ -12,13 +12,18 @@ class ServerUiModel : public QObject {
   public:
   ServerUiModel(ClientRegistry* const registry, ClientListener* const listener, QObject* parent = nullptr);
   ~ServerUiModel();
+
+  public slots:
+  void ToggleStartStop();
   
   signals:
   void clientConnected(const QString& id, const QString& address, const QString& status);
   void clientDisconnected(const QString& id);
   void clientStatusChanged(const QString& id, const QString& status);
+  void clientListenerStatusChanged(const QString& status);
   
   private:
-  Server* server_;
+  ClientListener* clientListener_;
   QString ClientStatusToString(const ClientStatus status) const;
+  QString ClientListenerStatusToString(const ListenerStatus status) const;
 };

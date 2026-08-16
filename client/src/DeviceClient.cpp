@@ -65,10 +65,12 @@ void DeviceClient::onReadyRead() {
       qInfo().noquote() << "Ack:" << obj;
     }
     else if (type == protocol::kTypeStart) {
-
+      ChangeState(DeviceState::Running);
+      qInfo().noquote() << "Start:" << obj;
     }
     else if (type == protocol::kTypeStop) {
-
+      ChangeState(DeviceState::Idle);
+      qInfo().noquote() << "Stop:" << obj;
     }
   }
 }

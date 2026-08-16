@@ -4,9 +4,7 @@
 class ClientRegistry;
 
 enum class ListenerStatus {
-  Running,
   Run,
-  Stopping,
   Stop
 };
 
@@ -21,13 +19,12 @@ class ClientListener : public QObject {
   void statusChanged(ListenerStatus status);
   
   public slots:
-  void StartListen();
-  void StopListen();
+  void ToggleListen();
   
   private:
   ClientRegistry* registry_;
-  ListenerStatus status_;
+  ListenerStatus status_ = ListenerStatus::Stop;
   
   private:
-  void ChangeStatus(ListenerStatus newStatus);
+  void ChangeStatus(ListenerStatus status);
 };

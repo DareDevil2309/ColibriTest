@@ -17,6 +17,9 @@ public:
     ~Client();
 
     void Disconnect();
+    void Ack();
+    void Start();
+    void Stop();
 
     const quint64& GetId() const { return id_; }
     const ClientStatus& GetStatus() const { return status_; }

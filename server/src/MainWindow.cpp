@@ -26,6 +26,12 @@ ui_(new Ui::MainWindow) {
       }
     }
   });
+
+  connect(ui_->toggleClientsRunningButton, &QPushButton::clicked, server, &ServerUiModel::ToggleStartStop);
+
+  connect(server, &ServerUiModel::clientListenerStatusChanged, this, [this] (const QString& text) {
+    ui_->toggleClientsRunningButton->setText(text);
+  });
 }
 
 MainWindow::~MainWindow()

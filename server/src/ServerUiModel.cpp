@@ -4,7 +4,8 @@
 #include "Client.h"
 
 ServerUiModel::ServerUiModel(ClientRegistry *const registry, ClientListener* const listener, QObject *parent) :
-QObject(parent) {
+QObject(parent),
+clientListener_(listener) {
 
   connect(registry, &ClientRegistry::clientAdded, this, [this] (Client* client) {
     connect(client, &Client::statusChanged, this, [this, client] (ClientStatus status) {
@@ -23,10 +24,18 @@ QObject(parent) {
   connect(registry, &ClientRegistry::clientRemoved, this, [this] (quint64 id) {
     emit clientDisconnected(QStringLiteral("%1").arg(id));
   });
+
+  connect(listener, &ClientListener::statusChanged, this, [this] (const ListenerStatus status) {
+    emit clientListenerStatusChanged(ClientListenerStatusToString(status));
+  });
 }
 
 ServerUiModel::~ServerUiModel() {
 
+}
+
+void ServerUiModel::ToggleStartStop() {
+  clientListener_->ToggleListen();
 }
 
 QString ServerUiModel::ClientStatusToString(const ClientStatus status) const
@@ -39,4 +48,15 @@ QString ServerUiModel::ClientStatusToString(const ClientStatus status) const
     default:
       return QStringLiteral("Unknown");
   }
+}
+
+QString ServerUiModel::ClientListenerStatusToString(const ListenerStatus status) const {
+  switch (status) {
+    case ListenerStatus::Run :
+      return QStringLiteral("Stop");
+    case ListenerStatus::Stop :
+      return QStringLiteral("Start");
+  }
+
+  return QString();
 }

@@ -11,7 +11,11 @@ class ServerUiModel : public QObject {
   
   public:
   ServerUiModel(ClientRegistry* const registry, ClientListener* const listener, QObject* parent = nullptr);
-  ~ServerUiModel();
+  ServerUiModel(const ServerUiModel&) = delete;
+  ServerUiModel(ServerUiModel&&) = delete;
+  ServerUiModel& operator=(const ServerUiModel&) = delete;
+  ServerUiModel& operator=(ServerUiModel&&) = delete;
+  ~ServerUiModel() = default;
 
   public slots:
   void ToggleStartStop();

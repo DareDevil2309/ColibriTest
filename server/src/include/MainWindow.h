@@ -10,6 +10,10 @@ class MainWindow : public QMainWindow {
 
 public:
   MainWindow(ServerUiModel* const server, QWidget *parent = nullptr);
+  MainWindow(const MainWindow&) = delete;
+  MainWindow(MainWindow&&) = delete;
+  MainWindow& operator=(const MainWindow&) = delete;
+  MainWindow(MainWindow&&) = delete;
   ~MainWindow();
 
 private:

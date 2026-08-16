@@ -17,9 +17,6 @@ socket_(socket) {
   socket_->flush();
 }
 
-Client::~Client() {
-}
-
 void Client::OnConnected() {
   ChangeStatus(ClientStatus::Connected);
 }

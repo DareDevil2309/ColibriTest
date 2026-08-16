@@ -3,6 +3,10 @@
 
 class QTcpSocket;
 class QTimer;
+namespace telemetry {
+  class TelemetryGenerator;
+  class TelemetrySender;
+}
 
 enum class DeviceState {None, Connecting, WaitAck, Idle, Running, Retry, Disconnected};
 
@@ -11,6 +15,10 @@ class DeviceClient : public QObject {
 
 public:
   DeviceClient(QObject* parent = nullptr);
+  DeviceClient(const DeviceClient&) = delete;
+  DeviceClient(DeviceClient&&) = delete;
+  DeviceClient& operator=(const DeviceClient&) = delete;
+  DeviceClient& operator=(DeviceClient&&) = delete;
   ~DeviceClient();
 
 public slots:
@@ -26,6 +34,8 @@ private:
   const quint16 port = 12345;
   QTcpSocket* socket_ = nullptr;
   QTimer* reconnectTimer_ = nullptr;
+  telemetry::TelemetryGenerator* telemetryGenerator_ = nullptr;
+  telemetry::TelemetrySender* telemetrySender_ = nullptr;
 
 private:
   void ScheduleReconnect();

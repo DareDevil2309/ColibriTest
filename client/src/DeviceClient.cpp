@@ -3,10 +3,14 @@
 #include <QStringLiteral>
 #include <QTimer>
 #include "Protocol.h"
+#include "Telemetry/TelemetryGenerator.h"
+#include "Telemetry/TelemetrySender.h"
 
 DeviceClient::DeviceClient(QObject *parent) {
   socket_ = new QTcpSocket(this);
   reconnectTimer_ = new QTimer(this);
+  telemetryGenerator_ = new telemetry::TelemetryGenerator(this);
+  telemetrySender_ = new telemetry::TelemetrySender(telemetryGenerator_, socket_, this);
   connect(socket_, &QTcpSocket::connected, this, &DeviceClient::onConnected);
   connect(socket_, &QAbstractSocket::errorOccurred, this, [this](const QAbstractSocket::SocketError& error) {onError();});
   connect(socket_, &QTcpSocket::readyRead, this, &DeviceClient::onReadyRead);
@@ -99,12 +103,19 @@ void DeviceClient::ChangeState(const DeviceState state) {
   if (IsStateAllowed(state_, state)) {
     state_ = state;
 
-    if (state_ == DeviceState::Retry)
+    if (state_ == DeviceState::Retry) {
+      telemetryGenerator_->Stop();
       ScheduleReconnect();
+    }
     else if (state_ == DeviceState::Connecting)
       tryConnect();
     else if (state_ == DeviceState::Disconnected && reconnectTimer_->isActive())
       reconnectTimer_->stop();
+
+    if (state_ == DeviceState::Running)
+      telemetryGenerator_->Start();
+    else
+      telemetryGenerator_->Stop();
   }
   else {
     qWarning().noquote() << QStringLiteral("Cannot change state from %1 to %2")

@@ -5,11 +5,23 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 set(HEADERS
-  src/include/DeviceClient.h)
+  src/include/DeviceClient.h
+  src/include/Telemetry/TelemetryGenerator.h
+  src/include/Telemetry/TelemetrySender.h
+  src/include/Telemetry/ITelemetry.h
+  src/include/Telemetry/NetworkMetrics.h
+  src/include/Telemetry/DeviceStatus.h
+  src/include/Telemetry/Log.h
+)
 
 set(SOURCES
   src/main.cpp
   src/DeviceClient.cpp
+  src/Telemetry/TelemetryGenerator.cpp
+  src/Telemetry/TelemetrySender.cpp
+  src/Telemetry/NetworkMetrics.cpp
+  src/Telemetry/DeviceStatus.cpp
+  src/Telemetry/Log.cpp
 )
 
 if(MSVC)

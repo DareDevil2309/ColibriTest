@@ -14,9 +14,6 @@ registry_(registry) {
   });
 }
 
-ClientListener::~ClientListener() {
-}
-
 void ClientListener::ToggleListen() {
   if (status_ == ListenerStatus::Run)
     ChangeStatus(ListenerStatus::Stop);

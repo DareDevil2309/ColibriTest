@@ -9,6 +9,9 @@ namespace protocol {
   inline constexpr const char* kTypeConnectionAck = "ConnectionAck";
   inline constexpr const char* kTypeStart = "Start";
   inline constexpr const char* kTypeStop = "Stop";
+  inline constexpr const char* kTypeNetworkMetrics = "NetworkMetrics";
+  inline constexpr const char* kTypeDeviceStatus = "DeviceStatus";
+  inline constexpr const char* kTypeLog = "Log";
   
   inline QByteArray ToLine(const QJsonObject& obj) {
     return QJsonDocument(obj).toJson(QJsonDocument::Compact) + "\n";
@@ -31,6 +34,32 @@ namespace protocol {
   inline QByteArray MakeStop() {
     return ToLine(QJsonObject{
       {QStringLiteral("type"), QString::fromUtf8(kTypeStop)}
+    });
+  }
+
+  inline QByteArray MakeNetworkMetrics(const double bandwidth, const double latency, const double packetLoss) {
+    return ToLine(QJsonObject{
+      {QStringLiteral("type"), QString::fromUtf8(kTypeNetworkMetrics)},
+      {QStringLiteral("bandwidth"), bandwidth},
+      {QStringLiteral("latency"), latency},
+      {QStringLiteral("packet_loss"), packetLoss}
+    });
+  }
+
+  inline QByteArray MakeDeviceStatus(const double uptime, const double cpuUsage, const double memoryUsage) {
+    return ToLine(QJsonObject{
+      {QStringLiteral("type"), QString::fromUtf8(kTypeDeviceStatus)},
+      {QStringLiteral("uptime"), uptime},
+      {QStringLiteral("cpu_usage"), cpuUsage},
+      {QStringLiteral("memory_usage"), memoryUsage}
+    });
+  }
+
+  inline QByteArray MakeLog(const QString& message, const QString& severity) {
+    return ToLine(QJsonObject{
+      {QStringLiteral("type"), QString::fromUtf8(kTypeLog)},
+      {QStringLiteral("message"), message},
+      {QStringLiteral("severity"), severity}
     });
   }
 

@@ -12,6 +12,7 @@ class ClientRegistry : public QObject {
 public:
   ClientRegistry(ConnectionListener* const listsner, QObject* parent = nullptr);
   ClientRegistry(const ClientRegistry&) = delete;
+  ClientRegistry(ClientRegistry&&) = delete;
   ClientRegistry& operator=(const ClientRegistry&) = delete;
   ClientRegistry& operator=(ClientRegistry&&) = delete;
   ClientRegistry() = delete;

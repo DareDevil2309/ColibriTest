@@ -15,6 +15,7 @@ class Server : public QObject {
 public:
 	Server(QObject *parent = nullptr);
   Server(const Server&) = delete;
+  Server(Server&&) = delete;
   Server& operator=(const Server&) = delete;
   Server& operator=(Server&&) = delete;
 	~Server();

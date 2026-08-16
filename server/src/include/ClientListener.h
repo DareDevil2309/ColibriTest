@@ -13,7 +13,11 @@ class ClientListener : public QObject {
   
   public:
   ClientListener(ClientRegistry* const registry, QObject* parent = nullptr);
-  ~ClientListener();
+  ClientListener(const ClientListener&) = delete;
+  ClientListener(ClientListener&&) = delete;
+  ClientListener& operator=(const ClientListener&) = delete;
+  ClientListener& operator=(ClientListener&&) = delete;
+  ~ClientListener() = default;
   
   signals:
   void statusChanged(ListenerStatus status);

@@ -9,6 +9,10 @@ class ConnectionListener : public QObject {
 
 public:
   ConnectionListener(QTcpServer* server, QObject *parent = nullptr);
+  ConnectionListener(const ConnectionListener&) = delete;
+  ConnectionListener(ConnectionListener&&) = delete;
+  ConnectionListener& operator=(const ConnectionListener&) = delete;
+  ConnectionListener& operator=(ConnectionListener&&) = delete;
   ~ConnectionListener() = default;
 
 signals:

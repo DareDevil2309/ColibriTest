@@ -30,10 +30,6 @@ clientListener_(listener) {
   });
 }
 
-ServerUiModel::~ServerUiModel() {
-
-}
-
 void ServerUiModel::ToggleStartStop() {
   clientListener_->ToggleListen();
 }

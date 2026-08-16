@@ -14,7 +14,11 @@ class Client : public QObject {
 
 public:
     explicit Client(quint64 Id, QTcpSocket* const socket, QObject* parent = nullptr);
-    ~Client();
+    Client(const Client&) = delete;
+    Client(Client&&) = delete;
+    Client& operator=(const Client&) = delete;
+    Client& operator=(Client&&) = delete;
+    ~Client() = default;
 
     void Disconnect();
     void Ack();

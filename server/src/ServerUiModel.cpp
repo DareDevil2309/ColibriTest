@@ -4,6 +4,8 @@
 #include "ClientRegistry.h"
 #include "ClientListener.h"
 #include "TelemetryListener.h"
+#include "ThresholdConfig.h"
+#include "ThresholdConfigDialog.h"
 #include "Client.h"
 #include "Protocol.h"
 
@@ -11,10 +13,12 @@ ServerUiModel::ServerUiModel(
   ClientRegistry *const registry,
   ClientListener* const clientListener,
   TelemetryListener* const telemetryListener,
+  ThresholdConfig* const thresholdConfig,  
   QObject *parent) :
 
   QObject(parent),
-  clientListener_(clientListener) {
+  clientListener_(clientListener),
+  thresholdConfig_(thresholdConfig) {
 
   connect(registry, &ClientRegistry::clientAdded, this, [this] (Client* client) {
     connect(client, &Client::statusChanged, this, [this, client] (ClientStatus status) {
@@ -99,4 +103,10 @@ QString ServerUiModel::FormatPayload(const QJsonObject &obj, const QString &type
   }
   
   return QString();
+}
+
+void ServerUiModel::OpenThresholdConfigDialog()
+{
+  ThresholdConfigDialog dialog(thresholdConfig_);
+  dialog.exec();
 }

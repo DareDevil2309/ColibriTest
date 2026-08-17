@@ -2,6 +2,7 @@
 #include "ui_mainwindow.h"
 #include <QPushButton>
 #include "ServerUiModel.h"
+#include "ThresholdConfigDialog.h"
 
 MainWindow::MainWindow(ServerUiModel* const serverUiModel, QWidget *parent) :
 QMainWindow(parent),
@@ -44,6 +45,10 @@ ui_(new Ui::MainWindow) {
       ui_->logsTable->setItem(rowCount, 1, new QTableWidgetItem(time));
       ui_->logsTable->setItem(rowCount, 2, new QTableWidgetItem(type));
       ui_->logsTable->setItem(rowCount, 3, new QTableWidgetItem(data));
+  });
+
+  connect(ui_->actionTreshold, &QAction::triggered, this, [this, serverUiModel]() {
+    serverUiModel->OpenThresholdConfigDialog();
   });
 }
 

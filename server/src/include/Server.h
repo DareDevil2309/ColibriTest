@@ -9,6 +9,7 @@ class ClientRegistry;
 class ClientListener;
 class TelemetryListener;
 class ServerUiModel;
+class ThresholdConfig;
 
 class Server : public QObject {
   Q_OBJECT
@@ -30,4 +31,5 @@ private:
   TelemetryListener* telemetryListener_ = nullptr;
   ClientRegistry* clientRegistry_ = nullptr;
   ServerUiModel* uiModel_ = nullptr;
+  ThresholdConfig* thresholdConfig_ = nullptr;
 };

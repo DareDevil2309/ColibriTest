@@ -14,6 +14,9 @@ set(SOURCES
   src/ClientListener.cpp
   src/ServerUiModel.cpp
   src/TelemetryListener.cpp
+  src/ThresholdConfig.cpp
+  src/ThresholdConfigDialog.cpp
+  src/ThresholdChecker.cpp
 )
 
 set (UI
@@ -29,6 +32,9 @@ set(HEADERS
   src/include/ClientListener.h
   src/include/ServerUiModel.h
   src/include/TelemetryListener.h
+  src/include/ThresholdConfig.h
+  src/include/ThresholdConfigDialog.h
+  src/include/ThresholdChecker.h
 )
 
 if(MSVC)
@@ -42,7 +48,8 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTORCC ON)
 
-add_executable(colibri-server ${SOURCES} ${HEADERS} ${UI})
+add_executable(colibri-server ${SOURCES} ${HEADERS} ${UI}
+  src/include/thresholdconfigdialog.ui)
 target_include_directories(colibri-server PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/include)
 
 set_property(TARGET colibri-server PROPERTY

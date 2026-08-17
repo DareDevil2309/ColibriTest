@@ -18,6 +18,7 @@ class ClientListener : public QObject {
   ClientListener& operator=(const ClientListener&) = delete;
   ClientListener& operator=(ClientListener&&) = delete;
   ~ClientListener() = default;
+  const ListenerStatus status() const {return status_;}
   
   signals:
   void statusChanged(ListenerStatus status);

@@ -1,11 +1,21 @@
 #include "ServerUiModel.h"
+#include <QJsonObject>
+#include <QTime>
 #include "ClientRegistry.h"
 #include "ClientListener.h"
+#include "TelemetryListener.h"
 #include "Client.h"
+#include "Protocol.h"
 
-ServerUiModel::ServerUiModel(ClientRegistry *const registry, ClientListener* const listener, QObject *parent) :
-QObject(parent),
-clientListener_(listener) {
+ServerUiModel::ServerUiModel(
+  ClientRegistry *const registry,
+  ClientListener* const clientListener,
+  TelemetryListener* const telemetryListener,
+  QObject *parent) :
+
+  QObject(parent),
+  clientListener_(clientListener),
+  telemetryListener_(telemetryListener) {
 
   connect(registry, &ClientRegistry::clientAdded, this, [this] (Client* client) {
     connect(client, &Client::statusChanged, this, [this, client] (ClientStatus status) {
@@ -25,13 +35,26 @@ clientListener_(listener) {
     emit clientDisconnected(QStringLiteral("%1").arg(id));
   });
 
-  connect(listener, &ClientListener::statusChanged, this, [this] (const ListenerStatus status) {
+  connect(clientListener, &ClientListener::statusChanged, this, [this] (const ListenerStatus status) {
     emit clientListenerStatusChanged(ClientListenerStatusToString(status));
   });
+
+  connect(telemetryListener, &TelemetryListener::telemetryParsed, this, &ServerUiModel::onTelemetryParsed);
 }
 
 void ServerUiModel::ToggleStartStop() {
   clientListener_->ToggleListen();
+}
+
+void ServerUiModel::onTelemetryParsed(const QJsonObject& obj) {
+  const QString type = protocol::TypeOf(obj);
+
+  emit telemetryRowAdded(
+    obj.value("client_id").toString(),
+    QTime::currentTime().toString("hh:mm:ss"),
+    type,
+    FormatPayload(obj, type)
+  );
 }
 
 QString ServerUiModel::ClientStatusToString(const ClientStatus status) const
@@ -54,5 +77,27 @@ QString ServerUiModel::ClientListenerStatusToString(const ListenerStatus status)
       return QStringLiteral("Start");
   }
 
+  return QString();
+}
+
+QString ServerUiModel::FormatPayload(const QJsonObject &obj, const QString &type) const {
+  if (type == protocol::kTypeNetworkMetrics) {
+    return QStringLiteral("bandwidth=%1; latency=%2; packet_loss=%3")
+      .arg(obj.value(QStringLiteral("bandwidth")).toDouble())
+      .arg(obj.value(QStringLiteral("latency")).toDouble())
+      .arg(obj.value(QStringLiteral("packet_loss")).toDouble());
+  }
+  else if (type == protocol::kTypeDeviceStatus) {
+    return QStringLiteral("uptime=%1; cpu_usage=%2; memory_usage=%3")
+      .arg(obj.value(QStringLiteral("uptime")).toDouble())
+      .arg(obj.value(QStringLiteral("cpu_usage")).toDouble())
+      .arg(obj.value(QStringLiteral("memory_usage")).toDouble());
+  }
+  else if (type == protocol::kTypeLog) {
+    return QStringLiteral("severity=%1; message=%2")
+      .arg(obj.value(QStringLiteral("severity")).toString())
+      .arg(obj.value(QStringLiteral("message")).toString());
+  }
+  
   return QString();
 }

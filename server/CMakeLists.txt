@@ -13,6 +13,7 @@ set(SOURCES
   src/Client.cpp
   src/ClientListener.cpp
   src/ServerUiModel.cpp
+  src/TelemetryListener.cpp
 )
 
 set (UI
@@ -27,6 +28,7 @@ set(HEADERS
   src/include/Client.h
   src/include/ClientListener.h
   src/include/ServerUiModel.h
+  src/include/TelemetryListener.h
 )
 
 if(MSVC)

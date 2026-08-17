@@ -7,6 +7,7 @@ class QTcpServer;
 class ConnectionListener;
 class ClientRegistry;
 class ClientListener;
+class TelemetryListener;
 class ServerUiModel;
 
 class Server : public QObject {
@@ -23,9 +24,10 @@ public:
   ServerUiModel* const GetUiModel() const { return uiModel_; }
 
 private:
-  QTcpServer* server_;
-  ConnectionListener* connectionListener_;
-  ClientListener* clientListener_;
-  ClientRegistry* clientRegistry_;
-  ServerUiModel* uiModel_;
+  QTcpServer* server_ = nullptr;
+  ConnectionListener* connectionListener_ = nullptr;
+  ClientListener* clientListener_ = nullptr;
+  TelemetryListener* telemetryListener_ = nullptr;
+  ClientRegistry* clientRegistry_ = nullptr;
+  ServerUiModel* uiModel_ = nullptr;
 };

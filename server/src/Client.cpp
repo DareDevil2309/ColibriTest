@@ -2,17 +2,22 @@
 #include <QTcpSocket>
 #include "Protocol.h"
 
-Client::Client(quint64 id, QTcpSocket* const socket, QObject* parent) :
-QObject(parent),
-id_(id),
-socket_(socket) {
+Client::Client(
+  quint64 id,
+  QTcpSocket* const socket,
+  QObject* parent) :
+
+  QObject(parent),
+  id_(id),
+  socket_(socket) {
   
   connect(socket_, &QTcpSocket::disconnected, this, &Client::Disconnect);
   
   if (socket_->state() == QAbstractSocket::ConnectedState)
     ChangeStatus(ClientStatus::Connected);
-  else
+  else {
     connect(socket_, &QTcpSocket::connected, this, &Client::OnConnected);
+  }
   
   socket_->flush();
 }
@@ -34,10 +39,22 @@ void Client::Ack() {
 
 void Client::Start() {
   socket_->write(protocol::MakeStart());
+  connect(socket_, &QTcpSocket::readyRead, this, &Client::onReadyRead);
 }
 
 void Client::Stop() {
   socket_->write(protocol::MakeStop());
+}
+
+void Client::onReadyRead() {
+  while (socket_->canReadLine()){ 
+    const QByteArray line = socket_->readLine().trimmed();
+
+    if (line.isEmpty())
+      continue;
+
+    emit lineReceived(id_, line);
+  }
 }
 
 void Client::ChangeStatus(ClientStatus newStatus) {

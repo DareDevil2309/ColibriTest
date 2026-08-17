@@ -3,6 +3,8 @@
 
 class ClientRegistry;
 class ClientListener;
+class TelemetryListener;
+class QJsonObject;
 enum class ClientStatus;
 enum class ListenerStatus;
 
@@ -10,7 +12,11 @@ class ServerUiModel : public QObject {
   Q_OBJECT
   
   public:
-  ServerUiModel(ClientRegistry* const registry, ClientListener* const listener, QObject* parent = nullptr);
+  ServerUiModel(
+    ClientRegistry* const registry,
+    ClientListener* const clientListener,
+    TelemetryListener* const telemetryListener,
+    QObject* parent = nullptr);
   ServerUiModel(const ServerUiModel&) = delete;
   ServerUiModel(ServerUiModel&&) = delete;
   ServerUiModel& operator=(const ServerUiModel&) = delete;
@@ -25,9 +31,17 @@ class ServerUiModel : public QObject {
   void clientDisconnected(const QString& id);
   void clientStatusChanged(const QString& id, const QString& status);
   void clientListenerStatusChanged(const QString& status);
+  void telemetryRowAdded(const QString& id, const QString& time, const QString& type, const QString& data);
   
   private:
   ClientListener* clientListener_;
+  TelemetryListener* telemetryListener_;
+
+  private slots:
+  void onTelemetryParsed(const QJsonObject& obj);
+  
+  private:
   QString ClientStatusToString(const ClientStatus status) const;
   QString ClientListenerStatusToString(const ListenerStatus status) const;
+  QString FormatPayload(const QJsonObject& obj, const QString& type) const;
 };

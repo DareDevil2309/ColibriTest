@@ -181,7 +181,7 @@
   <widget class="QStatusBar" name="statusbar"/>
   <action name="actionTreshold">
    <property name="text">
-    <string>Treshold</string>
+    <string>Threshold</string>
    </property>
   </action>
  </widget>

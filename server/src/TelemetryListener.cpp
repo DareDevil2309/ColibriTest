@@ -18,12 +18,15 @@ TelemetryListener::TelemetryListener(
     connect(client, &Client::lineReceived, this, &TelemetryListener::onClientLine);
 }
 
+void TelemetryListener::parseError(quint64 id, const QString &error) {
+}
+
 void TelemetryListener::onClientLine(quint64 id, const QByteArray& data) {
     QJsonObject obj;
     QString err;
 
     if (!protocol::ParseLine(data,  &obj, &err)) {
-      qWarning().noquote() << err;
+      emit parseError(id, err);
       return;
     }
 
@@ -35,4 +38,6 @@ void TelemetryListener::onClientLine(quint64 id, const QByteArray& data) {
           obj.insert("client_id", QString::number(id));
           emit telemetryParsed(obj);
         }
+    else
+      emit parseError(id, QStringLiteral("Unknown type: %1").arg(type));
 }

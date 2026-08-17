@@ -19,6 +19,7 @@ class TelemetryListener : public QObject {
 
   signals:
     void telemetryParsed(const QJsonObject& obj);
+    void parseError(quint64 id, const QString& error);
   private slots:
     void onClientLine(quint64 id, const QByteArray& data);
 };

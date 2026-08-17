@@ -49,6 +49,12 @@ ServerUiModel::ServerUiModel(
   });
 
   connect(telemetryListener, &TelemetryListener::telemetryParsed, this, &ServerUiModel::onTelemetryParsed);
+  
+  connect(telemetryListener, &TelemetryListener::parseError, this,
+  [this](quint64 id, const QString& error) {
+    emit logAdded(QStringLiteral("Client %1: invalid JSON: %2")
+      .arg(id).arg(error));
+  });
 }
 
 void ServerUiModel::ToggleStartStop() {

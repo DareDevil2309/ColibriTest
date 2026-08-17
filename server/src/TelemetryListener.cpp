@@ -18,9 +18,6 @@ TelemetryListener::TelemetryListener(
     connect(client, &Client::lineReceived, this, &TelemetryListener::onClientLine);
 }
 
-void TelemetryListener::parseError(quint64 id, const QString &error) {
-}
-
 void TelemetryListener::onClientLine(quint64 id, const QByteArray& data) {
     QJsonObject obj;
     QString err;

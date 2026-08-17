@@ -22,6 +22,7 @@ void ClientRegistry::AddClient(QTcpSocket* socket) {
 void ClientRegistry::OnClientDisconnected(quint64 id)
 {
     if (id != 0) {
+        clients_[id]->deleteLater();
         clients_.remove(id);
         emit clientRemoved(id);
     }

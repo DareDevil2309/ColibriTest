@@ -35,7 +35,6 @@ class ServerUiModel : public QObject {
   
   private:
   ClientListener* clientListener_;
-  TelemetryListener* telemetryListener_;
 
   private slots:
   void onTelemetryParsed(const QJsonObject& obj);

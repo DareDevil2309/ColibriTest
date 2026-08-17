@@ -14,8 +14,7 @@ ServerUiModel::ServerUiModel(
   QObject *parent) :
 
   QObject(parent),
-  clientListener_(clientListener),
-  telemetryListener_(telemetryListener) {
+  clientListener_(clientListener) {
 
   connect(registry, &ClientRegistry::clientAdded, this, [this] (Client* client) {
     connect(client, &Client::statusChanged, this, [this, client] (ClientStatus status) {

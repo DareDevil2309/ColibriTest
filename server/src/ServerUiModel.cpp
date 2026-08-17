@@ -116,9 +116,3 @@ QString ServerUiModel::FormatPayload(const QJsonObject &obj, const QString &type
   
   return QString();
 }
-
-void ServerUiModel::OpenThresholdConfigDialog()
-{
-  ThresholdConfigDialog dialog(thresholdConfig_);
-  dialog.exec();
-}

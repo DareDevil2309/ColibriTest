@@ -48,7 +48,8 @@ ui_(new Ui::MainWindow) {
   });
 
   connect(ui_->actionTreshold, &QAction::triggered, this, [this, serverUiModel]() {
-    serverUiModel->OpenThresholdConfigDialog();
+    ThresholdConfigDialog thresholdDialog(serverUiModel->config(), this);
+    thresholdDialog.exec();
   });
 
   connect(serverUiModel, &ServerUiModel::logAdded, ui_->logsText, &QTextEdit::append);

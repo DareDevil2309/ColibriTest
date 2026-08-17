@@ -26,9 +26,10 @@ class ServerUiModel : public QObject {
   ServerUiModel& operator=(ServerUiModel&&) = delete;
   ~ServerUiModel() = default;
 
+  ThresholdConfig* config() const {return thresholdConfig_;}
+  
   public slots:
   void ToggleStartStop();
-  void OpenThresholdConfigDialog();
   
   signals:
   void clientConnected(const QString& id, const QString& address, const QString& status);

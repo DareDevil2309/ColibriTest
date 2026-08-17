@@ -1,5 +1,6 @@
 #pragma once
 #include <QObject>
+#include <QMutex>
 
 class QSettings;
 
@@ -13,20 +14,21 @@ class ThresholdConfig : public QObject {
   ThresholdConfig& operator=(ThresholdConfig&&) = delete;
   ~ThresholdConfig() = default;
 
-  const double latency() const {return latencyMax_;}
-  void setLatency(const double value) {latencyMax_ = value;}
-  const double packetLoss() const {return packetLossMax_;}
-  void setPacketLoss(const double& value) {packetLossMax_ = value;}
-  const double cpuUsage() const {return cpuUsageMax_;}
-  void setCpuUsage(const double value) {cpuUsageMax_ = value;}
-  const double memoryUsage() const {return memoryUsageMax_;}
-  void setMemoryUsage(const double value) {memoryUsageMax_ = value;}
-  const double bandwidth() const {return bandwidthMin_;}
-  void setBandwidth(const double value) {bandwidthMin_ = value;}
+  const double latency() const;
+  const double packetLoss() const;
+  const double cpuUsage() const;
+  const double memoryUsage() const;
+  const double bandwidth() const;
 
-  void Save();
+  void ApplyAndSave(
+    const double latency,
+    const double packetLoss,
+    const double cpuUsage,
+    const double memoryUsage,
+    const double bandwidth);
   
   private:
+  mutable QMutex mutex_;
   QSettings* settings_;
   double latencyMax_ = 100.0;
   double packetLossMax_ = 0.02;

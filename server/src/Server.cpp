@@ -17,14 +17,19 @@ Server::Server(QObject *parent)
   telemetryListener_ = new TelemetryListener(clientRegistry_, this);
   thresholdConfig_ = new ThresholdConfig(this);
   uiModel_ = new ServerUiModel(clientRegistry_, clientListener_, telemetryListener_, thresholdConfig_, this);
-  server_->listen(QHostAddress::LocalHost, 12345);
 }
 
-Server::~Server()
-{
-  if(server_->isListening())
-    server_->close();
+Server::~Server() {
+}
 
+void Server::Start() {
+  if (!server_->isListening())
+    server_->listen(QHostAddress::LocalHost, 12345);
+}
+
+void Server::Stop() {
   for (Client* const client : clientRegistry_->GetAll())
     client->Disconnect();
+  if(server_->isListening())
+    server_->close();
 }

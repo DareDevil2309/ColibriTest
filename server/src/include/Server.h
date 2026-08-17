@@ -23,6 +23,10 @@ public:
 	~Server();
 
   ServerUiModel* const GetUiModel() const { return uiModel_; }
+  
+public slots:
+  void Start();
+  void Stop();
 
 private:
   QTcpServer* server_ = nullptr;

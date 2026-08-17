@@ -14,12 +14,13 @@ config_(config) {
   ui_->bandwidthSpinBox->setValue(config->bandwidth());
   
   connect(ui_->buttonBox, &QDialogButtonBox::accepted, this, [this, config] () {
-    config->setLatency(ui_->latencySpinBox->value());
-    config->setPacketLoss(ui_->packetLossSpinBox->value());
-    config->setCpuUsage(ui_->cpuUsageSpinBox->value());
-    config->setMemoryUsage(ui_->memoryUsageSpinBox->value());
-    config->setBandwidth(ui_->bandwidthSpinBox->value());
-    config->Save();
+    config->ApplyAndSave(
+      ui_->latencySpinBox->value(),
+      ui_->packetLossSpinBox->value(),
+      ui_->cpuUsageSpinBox->value(),
+      ui_->memoryUsageSpinBox->value(),
+      ui_->bandwidthSpinBox->value()
+    );
   });
 }
 

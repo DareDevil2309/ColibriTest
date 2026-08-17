@@ -6,6 +6,7 @@
 #include "TelemetryListener.h"
 #include "ThresholdConfig.h"
 #include "ThresholdConfigDialog.h"
+#include "ThresholdChecker.h"
 #include "Client.h"
 #include "Protocol.h"
 
@@ -20,6 +21,7 @@ ServerUiModel::ServerUiModel(
   clientListener_(clientListener),
   thresholdConfig_(thresholdConfig) {
 
+  thresholdChecker_ = new ThresholdChecker(thresholdConfig, this);
   connect(registry, &ClientRegistry::clientAdded, this, [this] (Client* client) {
     connect(client, &Client::statusChanged, this, [this, client] (ClientStatus status) {
       emit clientStatusChanged(
@@ -28,13 +30,17 @@ ServerUiModel::ServerUiModel(
       );
     });
 
+    QString clientId = QString::number(client->GetId());
+    QString address = client->GetAddress();
+    emit logAdded(QStringLiteral("Client %1 (%2) connected").arg(clientId).arg(address));
     emit clientConnected(
-      QStringLiteral("%1").arg(client->GetId()),
-      client->GetAddress(),
+      QStringLiteral("%1").arg(clientId),
+      address,
       ClientStatusToString(client->GetStatus()));
   });
 
   connect(registry, &ClientRegistry::clientRemoved, this, [this] (quint64 id) {
+    emit logAdded(QStringLiteral("Client %1 disconnected").arg(id));
     emit clientDisconnected(QStringLiteral("%1").arg(id));
   });
 
@@ -58,6 +64,12 @@ void ServerUiModel::onTelemetryParsed(const QJsonObject& obj) {
     type,
     FormatPayload(obj, type)
   );
+
+  QString err;
+  thresholdChecker_->Check(type, obj, err);
+
+  if (!err.isEmpty())
+    emit logAdded(err);
 }
 
 QString ServerUiModel::ClientStatusToString(const ClientStatus status) const

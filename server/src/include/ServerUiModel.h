@@ -6,6 +6,7 @@ class ClientRegistry;
 class ClientListener;
 class TelemetryListener;
 class ThresholdConfig;
+class ThresholdChecker;
 enum class ClientStatus;
 enum class ListenerStatus;
 
@@ -35,10 +36,12 @@ class ServerUiModel : public QObject {
   void clientStatusChanged(const QString& id, const QString& status);
   void clientListenerStatusChanged(const QString& status);
   void telemetryRowAdded(const QString& id, const QString& time, const QString& type, const QString& data);
+  void logAdded(const QString& log);
   
   private:
   ClientListener* clientListener_;
   ThresholdConfig* thresholdConfig_;
+  ThresholdChecker* thresholdChecker_;
 
   private slots:
   void onTelemetryParsed(const QJsonObject& obj);

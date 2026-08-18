@@ -63,11 +63,12 @@ target_link_libraries(colibri-server PRIVATE
   Qt6::Network)
 
 if (WIN32)
-  find_program(WINDEPLOYQT_EXECUTABLE windeployqt6 HINTS "${Qt6_DIR}/../../../bin")
-  add_custom_command(TARGET colibri-server POST_BUILD
-    COMMAND "${WINDEPLOYQT_EXECUTABLE}"
-      $<$<CONFIG:Debug>:--debug>
-      $<$<CONFIG:Release>:--release>
-      "$<TARGET_FILE:colibri-server>"
-  COMMENT "Running windeployqt for colibri-server")
+  find_program(WINDEPLOYQT_EXECUTABLE NAMES windeployqt6 windeployqt HINTS "${Qt6_DIR}/../../../bin")
+  if (WINDEPLOYQT_EXECUTABLE)
+    # MinGW: release exe + plugins often mis-tagged; try --release then --debug, never fail the link.
+    add_custom_command(TARGET colibri-server POST_BUILD
+      COMMAND cmd /c "\"${WINDEPLOYQT_EXECUTABLE}\" --release --compiler-runtime \"$<TARGET_FILE:colibri-server>\" || \"${WINDEPLOYQT_EXECUTABLE}\" --debug --compiler-runtime \"$<TARGET_FILE:colibri-server>\" || exit /b 0"
+      COMMENT "Running windeployqt for colibri-server"
+      VERBATIM)
+  endif()
 endif()

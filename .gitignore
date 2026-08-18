@@ -1,5 +1,7 @@
 /.vscode
 /build
+/build-release
 /.qtcreator
 /docs
 compile_commands.json
+# Keep portable Release binaries under dist/ (optional TZ bonus)

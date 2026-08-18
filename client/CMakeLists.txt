@@ -44,11 +44,17 @@ target_link_libraries(colibri-client PRIVATE
   Qt6::Network)
 
 if (WIN32)
-  find_program(WINDEPLOYQT_EXECUTABLE windeployqt6 HINTS ${Qt6_DIR}/../../../bin)
-  add_custom_command(TARGET colibri-client POST_BUILD
-    COMMAND "${WINDEPLOYQT_EXECUTABLE}"
-      $<$<CONFIG:Debug>:--debug>
-      $<$<CONFIG:Release>:--release>
-      "$<TARGET_FILE:colibri-client>"
-    COMMENT "Running windeployqt for colibri-client")
+  find_program(WINDEPLOYQT_EXECUTABLE NAMES windeployqt6 windeployqt HINTS "${Qt6_DIR}/../../../bin")
+  if (WINDEPLOYQT_EXECUTABLE)
+    if (CMAKE_BUILD_TYPE STREQUAL "Debug")
+      set(_COLIBRI_WINDEPLOY_MODE --debug)
+    else()
+      set(_COLIBRI_WINDEPLOY_MODE --release)
+    endif()
+    add_custom_command(TARGET colibri-client POST_BUILD
+      COMMAND "${WINDEPLOYQT_EXECUTABLE}"
+        ${_COLIBRI_WINDEPLOY_MODE}
+        "$<TARGET_FILE:colibri-client>"
+      COMMENT "Running windeployqt for colibri-client")
+  endif()
 endif()

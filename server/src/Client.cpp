@@ -27,6 +27,7 @@ void Client::OnConnected() {
 }
 
 void Client::Disconnect() {
+  // Registry may deleteLater(this); statusChanged still runs while object is alive.
   emit disconnected(id_);
   socket_->disconnectFromHost();
   socket_->deleteLater();
@@ -39,6 +40,7 @@ void Client::Ack() {
 
 void Client::Start() {
   socket_->write(protocol::MakeStart());
+  // Telemetry only after Start (not during WaitAck).
   connect(socket_, &QTcpSocket::readyRead, this, &Client::onReadyRead);
 }
 

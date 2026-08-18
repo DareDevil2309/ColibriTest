@@ -21,6 +21,7 @@ void ClientRegistry::AddClient(QTcpSocket* socket) {
 
 void ClientRegistry::OnClientDisconnected(quint64 id)
 {
+    // Drop from registry; UI row may remain as Disconnected via statusChanged.
     if (id != 0) {
         clients_[id]->deleteLater();
         clients_.remove(id);

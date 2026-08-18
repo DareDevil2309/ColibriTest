@@ -5,6 +5,8 @@
 
 int main(int argc, char* argv[]) {
     QApplication app(argc, argv);
+
+    // Server logic runs off the GUI thread; UI talks via queued signals/slots.
     QThread* thread = new QThread();
     Server* server = new Server();
     server->moveToThread(thread);

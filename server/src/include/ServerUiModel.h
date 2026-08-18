@@ -10,6 +10,7 @@ class ThresholdChecker;
 enum class ClientStatus;
 enum class ListenerStatus;
 
+// Bridges server-side events to MainWindow (tables / event log).
 class ServerUiModel : public QObject {
   Q_OBJECT
   

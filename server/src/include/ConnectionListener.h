@@ -4,6 +4,7 @@
 class QTcpServer;
 class QTcpSocket;
 
+// Forwards QTcpServer::newConnection as socketConnected.
 class ConnectionListener : public QObject {
   Q_OBJECT
 

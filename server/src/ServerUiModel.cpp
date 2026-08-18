@@ -71,9 +71,9 @@ void ServerUiModel::onTelemetryParsed(const QJsonObject& obj) {
     FormatPayload(obj, type)
   );
 
+  // Server-side WARN lines for event log (not a client Log packet).
   QString err;
   thresholdChecker_->Check(type, obj, err);
-
   if (!err.isEmpty())
     emit logAdded(err);
 }

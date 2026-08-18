@@ -6,6 +6,7 @@ class ConnectionListener;
 class QTcpSocket;
 class Client;
 
+// Active sessions by id; assigns client_id on accept.
 class ClientRegistry : public QObject {
   Q_OBJECT
 

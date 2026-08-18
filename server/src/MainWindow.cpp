@@ -47,6 +47,7 @@ ui_(new Ui::MainWindow) {
       ui_->logsTable->setItem(rowCount, 3, new QTableWidgetItem(data));
   });
 
+  // Dialog stays on the GUI thread (config access is mutex-protected).
   connect(ui_->actionTreshold, &QAction::triggered, this, [this, serverUiModel]() {
     ThresholdConfigDialog thresholdDialog(serverUiModel->config(), this);
     thresholdDialog.exec();

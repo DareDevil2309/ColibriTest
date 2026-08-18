@@ -4,6 +4,7 @@
 
 class QSettings;
 
+// Metric thresholds (QSettings). Mutex: GUI ApplyAndSave vs worker Checker.
 class ThresholdConfig : public QObject {
   Q_OBJECT
   public:
@@ -20,6 +21,7 @@ class ThresholdConfig : public QObject {
   const double memoryUsage() const;
   const double bandwidth() const;
 
+  // Atomic update of all fields + persist.
   void ApplyAndSave(
     const double latency,
     const double packetLoss,

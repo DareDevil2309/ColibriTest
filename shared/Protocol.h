@@ -5,6 +5,7 @@
 #include <QJsonParseError>
 #include <QString>
 
+// JSON line protocol: one compact object + '\n' per message.
 namespace protocol {
   inline constexpr const char* kTypeConnectionAck = "ConnectionAck";
   inline constexpr const char* kTypeStart = "Start";

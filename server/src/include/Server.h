@@ -11,6 +11,8 @@ class TelemetryListener;
 class ServerUiModel;
 class ThresholdConfig;
 
+// Owns TCP accept path, clients, telemetry ingest and UI model facade.
+// Intended to live on a worker QThread (listen only in Start()).
 class Server : public QObject {
   Q_OBJECT
 
@@ -25,7 +27,7 @@ public:
   ServerUiModel* const GetUiModel() const { return uiModel_; }
   
 public slots:
-  void Start();
+  void Start();  // bind :12345 — call after moveToThread
   void Stop();
 
 private:

@@ -10,6 +10,7 @@ namespace telemetry {
 
 enum class DeviceState {None, Connecting, WaitAck, Idle, Running, Retry, Disconnected};
 
+// Console device: connect → Ack → Idle; Start/Stop toggles telemetry; reconnect every 5s.
 class DeviceClient : public QObject {
   Q_OBJECT
 

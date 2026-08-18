@@ -11,6 +11,7 @@ class QRandomGenerator;
 namespace telemetry {
   class ITelemetry;
 
+  // Random NetworkMetrics / DeviceStatus / Log every 10–100 ms while Running.
   class TelemetryGenerator : public QObject {
     Q_OBJECT
     

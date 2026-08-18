@@ -4,6 +4,7 @@
 class ClientRegistry;
 class QJsonObject;
 
+// Parses client JSON lines; forwards known telemetry or parseError.
 class TelemetryListener : public QObject {
   Q_OBJECT
   

@@ -5,6 +5,7 @@ class ThresholdConfig;
 class QString;
 class QJsonObject;
 
+// Compares NetworkMetrics / DeviceStatus against ThresholdConfig; fills warn text.
 class ThresholdChecker : public QObject {
   Q_OBJECT
   

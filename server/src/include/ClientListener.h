@@ -8,6 +8,7 @@ enum class ListenerStatus {
   Stop
 };
 
+// Broadcasts Start/Stop to all clients (GUI Start/Stop button).
 class ClientListener : public QObject {
   Q_OBJECT
   

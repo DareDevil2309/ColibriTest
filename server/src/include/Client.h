@@ -9,6 +9,7 @@ enum class ClientStatus {
   Connected,
 };
 
+// One connected device: Ack/Start/Stop writes and line-framed reads.
 class Client : public QObject {
   Q_OBJECT
   
